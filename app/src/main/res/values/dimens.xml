@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+    <dimen name="fc_space_xs">4dp</dimen>
+    <dimen name="fc_space_sm">8dp</dimen>
+    <dimen name="fc_space_md">12dp</dimen>
+    <dimen name="fc_space_lg">16dp</dimen>
+    <dimen name="fc_space_xl">20dp</dimen>
+    <dimen name="fc_space_2xl">24dp</dimen>
+    <dimen name="fc_space_3xl">32dp</dimen>
+
+    <!-- Tamaño de componentes -->
+    <dimen name="fc_button_height">52dp</dimen>
+    <dimen name="fc_input_height">48dp</dimen>
+    <dimen name="fc_touch_min">48dp</dimen>
+
+    <!-- Formas -->
+    <dimen name="fc_radius_button">12dp</dimen>
+    <dimen name="fc_radius_card">16dp</dimen>
+    <dimen name="fc_stroke">1dp</dimen>
+    <dimen name="fc_stroke_focus">2dp</dimen>
+    <dimen name="fc_radius_input">10dp</dimen>
+
+</resources>

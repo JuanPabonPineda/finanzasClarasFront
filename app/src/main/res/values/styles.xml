@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+
+    <!-- Buttons -->
+    <style name="Widget.FC.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/fc_button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/fc_radius_button</item>
+        <item name="backgroundTint">@color/fc_primary</item>
+        <item name="android:textColor">@color/fc_on_primary</item>
+    </style>
+
+    <!-- TextField -->
+    <style name="Widget.FC.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox.Dense">
+        <item name="hintEnabled">false</item>
+        <item name="boxBackgroundColor">@color/fc_surface</item>
+        <item name="boxStrokeColor">@color/fc_text_field_stroke</item>
+        <item name="boxStrokeErrorColor">@color/fc_error</item>
+        <item name="boxStrokeWidth">@dimen/fc_stroke</item>
+        <item name="boxStrokeWidthFocused">@dimen/fc_stroke_focus</item>
+        <item name="helperTextTextColor">@color/fc_on_surface_variant</item>
+        <item name="errorTextColor">@color/fc_error</item>
+        <item name="errorIconTint">@color/fc_error</item>
+    </style>
+
+
+</resources>
