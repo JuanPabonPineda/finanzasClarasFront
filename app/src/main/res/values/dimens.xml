@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+    <dimen name="fc_space_2xs">2dp</dimen>
     <dimen name="fc_space_xs">4dp</dimen>
     <dimen name="fc_space_sm">8dp</dimen>
     <dimen name="fc_space_md">12dp</dimen>

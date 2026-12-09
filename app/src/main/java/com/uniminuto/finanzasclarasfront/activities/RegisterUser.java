@@ -12,6 +12,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.button.MaterialButton;
 import com.uniminuto.finanzasclarasfront.R;
 import com.uniminuto.finanzasclarasfront.classes.UserManager;
 
@@ -19,6 +20,7 @@ public class RegisterUser extends AppCompatActivity {
 
     private UserManager userManager;
     private EditText nameInput, pinInput, pinConfirmInput;
+    private MaterialButton loginLink;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,11 +36,20 @@ public class RegisterUser extends AppCompatActivity {
         initListeners();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Habilitar el botón de inicio de sesión
+        loginLink.setEnabled(userManager.hasAnyUser());
+    }
+
     private void initObjects() {
         nameInput = findViewById(R.id.nameInput);
         pinInput = findViewById(R.id.pinInput);
         pinConfirmInput = findViewById(R.id.pinConfirmInput);
         userManager = new UserManager(this);
+        loginLink = findViewById(R.id.loginLink);
+        loginLink.setEnabled(userManager.hasAnyUser());
     }
 
     private void initListeners() {
@@ -48,6 +59,7 @@ public class RegisterUser extends AppCompatActivity {
             submit();
             return true;
         });
+        findViewById(R.id.loginLink).setOnClickListener(v -> nextView());
     }
 
     private void submit() {
@@ -67,7 +79,7 @@ public class RegisterUser extends AppCompatActivity {
     }
 
     private void nextView() {
-        //startActivity(new Intent(this, LoginActivity.class));
+        startActivity(new Intent(this, LoginActivity.class));
         finish();
     }
 

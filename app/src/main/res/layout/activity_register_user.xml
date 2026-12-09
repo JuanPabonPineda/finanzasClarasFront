@@ -165,8 +165,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
+            android:enabled="false"
             android:minHeight="@dimen/fc_touch_min"
             android:text="@string/register_go_to_login"
-            android:textColor="@color/fc_primary" />
+            android:textColor="@color/fc_text_button_color" />
     </LinearLayout>
 </ScrollView>

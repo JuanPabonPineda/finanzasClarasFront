@@ -39,4 +39,17 @@ public class UserDAO {
         db.close();
         return user;
     }
+
+    public boolean hasAnyUser() {
+        SQLiteDatabase db = manageDB.getReadableDatabase();
+        boolean exists = false;
+        try (Cursor c = db.rawQuery(
+                "SELECT EXISTS (SELECT 1 FROM " + ManageDB.TABLE_USERS + " LIMIT 1)", null)) {
+            if (c.moveToFirst()) {
+                exists = c.getInt(0) == 1;
+            }
+        }
+        db.close();
+        return exists;
+    }
 }
