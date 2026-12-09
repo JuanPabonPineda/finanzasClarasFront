@@ -1,3 +1,22 @@
 <resources>
-    <string name="app_name">finanzasclarasfront</string>
+    <string name="app_name">Finanzas Claras</string>
+
+    <!-- Registrar Usuario -->
+    <string name="register_title">Cree su usuario</string>
+    <string name="register_subtitle">Su nombre y un PIN de 4 dígitos protegen la información de este celular.</string>
+    <string name="register_name_label">Nombre</string>
+    <string name="register_name_hint">Ej.: Laura</string>
+    <string name="register_name_helper">Entre 2 y 50 caracteres.</string>
+    <string name="register_pin_label">PIN</string>
+    <string name="register_pin_hint">4 dígitos</string>
+    <string name="register_pin_helper">Exactamente 4 números.</string>
+    <string name="register_pin_confirm_label">Confirmar PIN</string>
+    <string name="register_pin_confirm_hint">Repita el PIN</string>
+    <string name="register_create">Crear usuario</string>
+    <string name="register_has_user">¿Ya tiene usuario?</string>
+    <string name="register_go_to_login">Ingresar con PIN</string>
+    <string name="pin_error_mismatch">Los PIN no coinciden</string>
+    <string name="pin_error_confirmation_required">La confirmación del PIN es obligatoria</string>
+
+
 </resources>
