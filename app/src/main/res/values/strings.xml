@@ -18,5 +18,14 @@
     <string name="pin_error_mismatch">Los PIN no coinciden</string>
     <string name="pin_error_confirmation_required">La confirmación del PIN es obligatoria</string>
 
+    <!-- Iniciar sesión -->
+    <string name="pin_login_greeting">Hola</string>
+    <string name="pin_login_instruction">Ingrese su nombre de usuario y PIN para continuar</string>
+    <string name="pin_login_submit">Ingresar</string>
+    <string name="pin_login_create_user">Crear usuario</string>
+    <string name="pin_login_error">Error al intentar ingresar</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_greeting">"Hola, "</string>
 
 </resources>

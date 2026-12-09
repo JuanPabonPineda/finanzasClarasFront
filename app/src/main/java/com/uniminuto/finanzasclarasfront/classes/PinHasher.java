@@ -27,4 +27,13 @@ public class PinHasher {
         }
     }
 
+    /**
+     * Compara el PIN con el hash guardado
+     * @param pin
+     * @param expectedHash
+     * @return
+     */
+    public static boolean matches(String pin, String expectedHash) {
+        return hash(pin).equals(expectedHash);
+    }
 }

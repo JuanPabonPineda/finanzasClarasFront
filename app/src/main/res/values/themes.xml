@@ -4,6 +4,7 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
         <item name="android:windowBackground">@color/fc_background</item>
         <item name="android:colorBackground">@color/fc_background</item>
+        <item name="android:colorPrimary">@color/fc_primary</item>
     </style>
 
     <style name="Theme.Finanzasclarasfront" parent="Base.Theme.Finanzasclarasfront" />
