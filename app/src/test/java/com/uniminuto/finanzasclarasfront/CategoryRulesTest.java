@@ -9,7 +9,6 @@ import com.uniminuto.finanzasclarasfront.model.categories.Category;
 
 import org.junit.Test;
 
-/** Pruebas de las reglas de HU-04 Gestionar categorías */
 public class CategoryRulesTest {
 
     @Test

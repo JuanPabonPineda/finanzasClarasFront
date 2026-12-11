@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- HU-04 Gestionar categorías -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -9,7 +8,6 @@
     android:orientation="vertical"
     tools:context=".activities.CategoriesActivity">
 
-    <!-- Barra superior -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -56,7 +54,6 @@
             android:textColor="@color/fc_on_surface_variant"
             android:textSize="13sp" />
 
-        <!-- Selector Gastos / Ingresos -->
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/categoryTypeToggle"
             android:layout_width="match_parent"
@@ -83,7 +80,6 @@
                 android:text="@string/type_incomes" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
-        <!-- Lista de categorías -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="0dp"

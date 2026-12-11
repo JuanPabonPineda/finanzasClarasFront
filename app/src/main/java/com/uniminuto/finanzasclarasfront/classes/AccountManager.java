@@ -7,7 +7,6 @@ import com.uniminuto.finanzasclarasfront.model.accounts.AccountDAO;
 
 import java.util.List;
 
-/** HU-03: reglas para crear, editar, desactivar y eliminar cuentas */
 public class AccountManager {
 
     public static final int NAME_MIN = 2;
@@ -21,7 +20,6 @@ public class AccountManager {
         this.movementsLink = new MovementsLink(context);
     }
 
-    /** Todas las cuentas con su saldo calculado a partir de los movimientos */
     public List<Account> listWithBalance() {
         List<Account> accounts = accountDAO.findAll();
         for (Account account : accounts) {
@@ -35,7 +33,6 @@ public class AccountManager {
         return accountDAO.findActive();
     }
 
-    /** Crea una cuenta. Devuelve null si salió bien, o el mensaje de error */
     public String create(String name, String type, String initialText) {
         String error = validate(name, type, initialText);
         if (error != null) return error;
@@ -48,7 +45,6 @@ public class AccountManager {
         return (id == -1) ? "No se pudo guardar la cuenta" : null;
     }
 
-    /** Edita nombre, tipo y saldo inicial. Devuelve null si salió bien, o el mensaje de error */
     public String update(Account account, String name, String type, String initialText) {
         String error = validate(name, type, initialText);
         if (error != null) return error;
@@ -62,7 +58,6 @@ public class AccountManager {
         edited.setId(account.getId());
         if (!accountDAO.update(edited)) return "No se pudo actualizar la cuenta";
 
-        // Los movimientos guardan el nombre de la cuenta: se actualizan también
         movementsLink.renameAccount(oldName, clean);
         return null;
     }
@@ -71,10 +66,6 @@ public class AccountManager {
         return accountDAO.setActive(account.getId(), active);
     }
 
-    /**
-     * Elimina la cuenta solo si no tiene movimientos.
-     * Devuelve null si salió bien, o el mensaje de error.
-     */
     public String delete(Account account) {
         long count = movementsLink.totalsByAccount(account.getName())[2];
         if (count > 0) {
@@ -83,8 +74,6 @@ public class AccountManager {
         }
         return accountDAO.delete(account.getId()) ? null : "No se pudo eliminar la cuenta";
     }
-
-    // ---------- Reglas (estáticas para poder probarlas sin base de datos) ----------
 
     public static String validate(String name, String type, String initialText) {
         String clean = normalize(name);
@@ -107,11 +96,6 @@ public class AccountManager {
         return null;
     }
 
-    /**
-     * Saldo de la cuenta.
-     * Efectivo y banco: saldo inicial + ingresos - gastos.
-     * Tarjeta de crédito: deuda inicial + gastos - pagos (ingresos). Es lo que se debe.
-     */
     public static long balance(String type, long initial, long income, long expenses) {
         if (Account.TYPE_CARD.equals(type)) {
             return initial + expenses - income;
@@ -119,7 +103,6 @@ public class AccountManager {
         return initial + income - expenses;
     }
 
-    /** Campo vacío = 0 */
     public static long parseInitial(String text) {
         if (text == null || text.trim().isEmpty()) return 0;
         return Money.parse(text);

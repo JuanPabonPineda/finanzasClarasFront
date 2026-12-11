@@ -8,12 +8,6 @@ import android.util.Log;
 public class ManageDB extends SQLiteOpenHelper {
 
     private static final String DATA_BASE = "dbfinanzasclaras";
-    /*
-     * Versiones de la base de datos:
-     * 1 - users
-     * 2 - accounts (HU-03 Gestionar cuentas)
-     * 3 - categories (HU-04 Gestionar categorías)
-     */
     private static final int VERSION = 3;
 
     public static final String TABLE_USERS = "users";
@@ -25,7 +19,6 @@ public class ManageDB extends SQLiteOpenHelper {
             "usu_name VARCHAR(35) NOT NULL UNIQUE, " +
             "pin_hash VARCHAR(64) NOT NULL)";
 
-    /** HU-03: cuentas del usuario (efectivo, banco o tarjeta de crédito) */
     private static final String CREATE_TABLE_ACCOUNTS = "CREATE TABLE " + TABLE_ACCOUNTS + " (" +
             "id_acc INTEGER PRIMARY KEY AUTOINCREMENT, " +
             "acc_name VARCHAR(30) NOT NULL UNIQUE COLLATE NOCASE, " +
@@ -34,14 +27,12 @@ public class ManageDB extends SQLiteOpenHelper {
             "active INTEGER NOT NULL DEFAULT 1, " +
             "created_at INTEGER NOT NULL)";
 
-    /** HU-04: categorías de ingresos y gastos (no se repite el nombre dentro del mismo tipo) */
     private static final String CREATE_TABLE_CATEGORIES = "CREATE TABLE " + TABLE_CATEGORIES + " (" +
             "id_cat INTEGER PRIMARY KEY AUTOINCREMENT, " +
             "cat_name VARCHAR(30) NOT NULL COLLATE NOCASE, " +
             "cat_type VARCHAR(7) NOT NULL CHECK (cat_type IN ('INGRESO', 'GASTO')), " +
             "UNIQUE (cat_type, cat_name))";
 
-    /** Categorías que se crean la primera vez */
     private static final String[][] DEFAULT_CATEGORIES = {
             {"Alimentación", "GASTO"}, {"Transporte", "GASTO"}, {"Vivienda", "GASTO"},
             {"Servicios", "GASTO"}, {"Salud", "GASTO"}, {"Entretenimiento", "GASTO"},
@@ -62,7 +53,6 @@ public class ManageDB extends SQLiteOpenHelper {
                 ", " + TABLE_CATEGORIES);
     }
 
-    /** Migración por pasos: no se borran los datos que ya existen */
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 2) {

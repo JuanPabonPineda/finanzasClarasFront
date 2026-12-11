@@ -11,12 +11,10 @@ public class Account {
     private long id;
     private String name;
     private String type;
-    /** Saldo inicial (efectivo/banco) o deuda inicial (tarjeta), en pesos */
     private long initialBalance;
     private boolean active = true;
     private long createdAt;
 
-    /** Calculado con los movimientos; no se guarda en la tabla */
     private long balance;
 
     public Account() { }

@@ -11,7 +11,6 @@ import com.uniminuto.finanzasclarasfront.model.ManageDB;
 import java.util.ArrayList;
 import java.util.List;
 
-/** HU-04: acceso a la tabla categories */
 public class CategoryDAO {
 
     private final ManageDB manageDB;
@@ -20,7 +19,6 @@ public class CategoryDAO {
         this.manageDB = new ManageDB(context);
     }
 
-    /** Devuelve el id nuevo, o -1 si no se pudo guardar */
     public long insert(Category category) {
         SQLiteDatabase db = manageDB.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -31,7 +29,6 @@ public class CategoryDAO {
         return id;
     }
 
-    /** Cambia el nombre. Devuelve false si no se pudo (por ejemplo, nombre repetido) */
     public boolean updateName(long categoryId, String newName) {
         SQLiteDatabase db = manageDB.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -55,7 +52,6 @@ public class CategoryDAO {
         return rows > 0;
     }
 
-    /** Categorías de un tipo (INGRESO o GASTO), ordenadas por nombre */
     public List<Category> findByType(String type) {
         SQLiteDatabase db = manageDB.getReadableDatabase();
         List<Category> list = new ArrayList<>();
@@ -73,7 +69,6 @@ public class CategoryDAO {
         return list;
     }
 
-    /** true si ya existe otra categoría del mismo tipo con ese nombre (sin importar mayúsculas) */
     public boolean existsName(String type, String name, long excludeId) {
         SQLiteDatabase db = manageDB.getReadableDatabase();
         boolean exists;

@@ -24,11 +24,9 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        // HU-03: "Ver cuentas" abre la gestión de cuentas
         findViewById(R.id.tvSeeAccounts).setOnClickListener(v ->
                 startActivity(new Intent(this, AccountsActivity.class)));
 
-        // HU-04: la tarjeta "Gastos por categoría" abre la gestión de categorías
         findViewById(R.id.categoryList).setOnClickListener(v ->
                 startActivity(new Intent(this, CategoriesActivity.class)));
     }

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Estilos de formularios de formularios -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
 
-    <!-- Desplegable con el mismo aspecto que Widget.FC.TextField -->
     <style name="Widget.FC.TextField.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu">
         <item name="hintEnabled">false</item>
         <item name="boxBackgroundColor">@color/fc_surface</item>
@@ -15,7 +13,6 @@
         <item name="errorIconTint">@color/fc_error</item>
     </style>
 
-    <!-- Botones de selector (por ejemplo Gastos / Ingresos) -->
     <style name="Widget.FC.Button.Toggle" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minHeight">@dimen/fc_touch_min</item>
         <item name="strokeColor">@color/fc_outline</item>

@@ -11,7 +11,6 @@ import com.uniminuto.finanzasclarasfront.model.ManageDB;
 import java.util.ArrayList;
 import java.util.List;
 
-/** HU-03: acceso a la tabla accounts */
 public class AccountDAO {
 
     private static final String COLUMNS = "id_acc, acc_name, acc_type, initial_balance, active, created_at";
@@ -22,7 +21,6 @@ public class AccountDAO {
         this.manageDB = new ManageDB(context);
     }
 
-    /** Devuelve el id nuevo, o -1 si no se pudo guardar (por ejemplo, nombre repetido) */
     public long insert(Account account) {
         SQLiteDatabase db = manageDB.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -36,7 +34,6 @@ public class AccountDAO {
         return id;
     }
 
-    /** Actualiza nombre, tipo y saldo inicial. Devuelve false si no se pudo */
     public boolean update(Account account) {
         ContentValues values = new ContentValues();
         values.put("acc_name", account.getName());
@@ -45,7 +42,6 @@ public class AccountDAO {
         return updateValues(account.getId(), values);
     }
 
-    /** Activa o desactiva la cuenta */
     public boolean setActive(long accountId, boolean active) {
         ContentValues values = new ContentValues();
         values.put("active", active ? 1 : 0);
@@ -60,19 +56,16 @@ public class AccountDAO {
         return rows > 0;
     }
 
-    /** Todas las cuentas: primero las activas, luego por nombre */
     public List<Account> findAll() {
         return query("SELECT " + COLUMNS + " FROM " + ManageDB.TABLE_ACCOUNTS +
                 " ORDER BY active DESC, acc_name COLLATE NOCASE", null);
     }
 
-    /** Solo las cuentas activas (para elegir cuenta al registrar un movimiento) */
     public List<Account> findActive() {
         return query("SELECT " + COLUMNS + " FROM " + ManageDB.TABLE_ACCOUNTS +
                 " WHERE active = 1 ORDER BY acc_name COLLATE NOCASE", null);
     }
 
-    /** true si ya existe otra cuenta con ese nombre (sin importar mayúsculas) */
     public boolean existsName(String name, long excludeId) {
         SQLiteDatabase db = manageDB.getReadableDatabase();
         boolean exists;

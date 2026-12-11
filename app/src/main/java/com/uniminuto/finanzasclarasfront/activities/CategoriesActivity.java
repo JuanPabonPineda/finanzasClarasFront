@@ -29,14 +29,8 @@ import com.uniminuto.finanzasclarasfront.model.categories.Category;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * HU-04 Gestionar categorías: como usuario, quiero crear y editar categorías
- * de ingresos y gastos, para clasificar mis movimientos a mi manera.
- * (El equipo pidió también poder eliminarlas.)
- */
 public class CategoriesActivity extends AppCompatActivity {
 
-    /** Extra opcional para abrir directamente en Gastos o Ingresos */
     public static final String EXTRA_TYPE = "extra_type";
 
     private CategoryManager categoryManager;
@@ -97,7 +91,6 @@ public class CategoriesActivity extends AppCompatActivity {
         emptyView.setVisibility(categories.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    /** Menú al tocar una categoría: Editar · Eliminar */
     private void showOptions(Category category) {
         if (category == null) return;
         String[] options = {getString(R.string.common_edit), getString(R.string.common_delete)};
@@ -118,7 +111,6 @@ public class CategoriesActivity extends AppCompatActivity {
                 .setPositiveButton(R.string.common_delete, (d, w) -> {
                     String error = categoryManager.delete(category);
                     if (error != null) {
-                        // Está en uso por movimientos: se explica por qué no se borra
                         new MaterialAlertDialogBuilder(this)
                                 .setMessage(error)
                                 .setPositiveButton(android.R.string.ok, null)
@@ -131,10 +123,6 @@ public class CategoriesActivity extends AppCompatActivity {
                 .show();
     }
 
-    /**
-     * Diálogo para crear (category == null) o editar una categoría.
-     * El diálogo no se cierra si hay un error de validación.
-     */
     private void showCategoryDialog(Category category) {
         boolean isEdit = category != null;
         View form = LayoutInflater.from(this).inflate(R.layout.dialog_category, null, false);
@@ -188,7 +176,6 @@ public class CategoriesActivity extends AppCompatActivity {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     }
 
-    /** Adaptador de la lista: nombre de la categoría + ícono de opciones */
     private class CategoryAdapter extends ArrayAdapter<Category> {
 
         CategoryAdapter(List<Category> items) {

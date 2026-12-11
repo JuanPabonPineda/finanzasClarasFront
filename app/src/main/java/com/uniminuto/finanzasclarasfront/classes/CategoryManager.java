@@ -7,7 +7,6 @@ import com.uniminuto.finanzasclarasfront.model.categories.CategoryDAO;
 
 import java.util.List;
 
-/** HU-04: reglas para crear, editar y eliminar categorías de ingresos y gastos */
 public class CategoryManager {
 
     public static final int NAME_MIN = 2;
@@ -25,7 +24,6 @@ public class CategoryManager {
         return categoryDAO.findByType(type);
     }
 
-    /** Crea una categoría. Devuelve null si salió bien, o el mensaje de error */
     public String create(String name, String type) {
         String error = validateName(name);
         if (error != null) return error;
@@ -39,7 +37,6 @@ public class CategoryManager {
         return (id == -1) ? "No se pudo guardar la categoría" : null;
     }
 
-    /** Cambia el nombre. Devuelve null si salió bien, o el mensaje de error */
     public String rename(Category category, String newName) {
         String error = validateName(newName);
         if (error != null) return error;
@@ -51,23 +48,16 @@ public class CategoryManager {
         if (!categoryDAO.updateName(category.getId(), clean)) {
             return "No se pudo actualizar la categoría";
         }
-        // Los movimientos guardan el nombre de la categoría: se actualizan también
         movementsLink.renameCategory(category.getName(), clean, category.getType());
         return null;
     }
 
-    /**
-     * Elimina la categoría solo si ningún movimiento la usa.
-     * Devuelve null si salió bien, o el mensaje de error.
-     */
     public String delete(Category category) {
         int count = movementsLink.countByCategory(category.getName(), category.getType());
         String error = deleteError(count);
         if (error != null) return error;
         return categoryDAO.delete(category.getId()) ? null : "No se pudo eliminar la categoría";
     }
-
-    // ---------- Reglas (estáticas para poder probarlas sin base de datos) ----------
 
     public static String validateName(String name) {
         String clean = normalize(name);
@@ -80,7 +70,6 @@ public class CategoryManager {
         return null;
     }
 
-    /** Mensaje cuando la categoría está en uso, o null si se puede eliminar */
     public static String deleteError(int movementCount) {
         if (movementCount <= 0) return null;
         return "No se puede eliminar: hay " + movementCount +
@@ -88,7 +77,6 @@ public class CategoryManager {
                 " con esta categoría. Puede cambiarle el nombre.";
     }
 
-    /** Quita espacios sobrantes: "  Comida   rápida " -> "Comida rápida" */
     public static String normalize(String name) {
         return name == null ? "" : name.trim().replaceAll("\\s+", " ");
     }

@@ -29,7 +29,6 @@ public class Category {
 
     public boolean isIncome() { return TYPE_INCOME.equals(type); }
 
-    /** Se usa para mostrar la categoría en listas y desplegables */
     @NonNull
     @Override
     public String toString() { return name; }

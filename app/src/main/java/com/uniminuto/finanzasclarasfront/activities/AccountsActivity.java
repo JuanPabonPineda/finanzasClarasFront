@@ -30,13 +30,8 @@ import com.uniminuto.finanzasclarasfront.model.accounts.Account;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * HU-03 Gestionar cuentas: como usuario, quiero crear, editar y desactivar
- * mis cuentas, para ver el saldo de cada una.
- */
 public class AccountsActivity extends AppCompatActivity {
 
-    /** Orden de los tipos en el desplegable */
     private static final String[] TYPES = {Account.TYPE_CASH, Account.TYPE_BANK, Account.TYPE_CARD};
 
     private AccountManager accountManager;
@@ -60,7 +55,6 @@ public class AccountsActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Recalcular saldos por si se registraron movimientos
         loadAccounts();
     }
 
@@ -86,7 +80,6 @@ public class AccountsActivity extends AppCompatActivity {
         adapter.addAll(accounts);
         emptyView.setVisibility(accounts.isEmpty() ? View.VISIBLE : View.GONE);
 
-        // Resumen: solo cuentas activas
         long available = 0, debt = 0;
         for (Account a : accounts) {
             if (!a.isActive()) continue;
@@ -97,7 +90,6 @@ public class AccountsActivity extends AppCompatActivity {
         tvDebt.setText(getString(R.string.accounts_card_debt) + ": " + Money.format(debt));
     }
 
-    /** Menú al tocar una cuenta: Editar · Desactivar/Activar · Eliminar */
     private void showOptions(Account account) {
         if (account == null) return;
         String toggle = getString(account.isActive() ? R.string.accounts_deactivate : R.string.accounts_activate);
@@ -129,7 +121,6 @@ public class AccountsActivity extends AppCompatActivity {
                 .setPositiveButton(R.string.common_delete, (d, w) -> {
                     String error = accountManager.delete(account);
                     if (error != null) {
-                        // Tiene movimientos: se explica y se ofrece desactivar
                         new MaterialAlertDialogBuilder(this)
                                 .setMessage(error)
                                 .setNegativeButton(R.string.common_cancel, null)
@@ -145,7 +136,6 @@ public class AccountsActivity extends AppCompatActivity {
                 .show();
     }
 
-    /** Diálogo para crear (account == null) o editar una cuenta */
     private void showAccountDialog(Account account) {
         boolean isEdit = account != null;
         View form = LayoutInflater.from(this).inflate(R.layout.dialog_account, null, false);
@@ -157,7 +147,6 @@ public class AccountsActivity extends AppCompatActivity {
         TextInputLayout initialLayout = form.findViewById(R.id.accountInitialLayout);
         TextInputEditText initialInput = form.findViewById(R.id.accountInitialInput);
 
-        // Desplegable de tipos
         String[] typeNames = new String[TYPES.length];
         for (int i = 0; i < TYPES.length; i++) typeNames[i] = typeName(TYPES[i]);
         typeDropdown.setSimpleItems(typeNames);
@@ -228,7 +217,6 @@ public class AccountsActivity extends AppCompatActivity {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     }
 
-    /** Adaptador de la lista: nombre, tipo, estado y saldo de cada cuenta */
     private class AccountAdapter extends ArrayAdapter<Account> {
 
         AccountAdapter(List<Account> items) {
