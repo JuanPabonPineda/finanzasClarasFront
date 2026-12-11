@@ -10,7 +10,6 @@ import com.uniminuto.finanzasclarasfront.model.accounts.Account;
 
 import org.junit.Test;
 
-/** Pruebas de las reglas de HU-03 Gestionar cuentas */
 public class AccountRulesTest {
 
     @Test
@@ -42,14 +41,12 @@ public class AccountRulesTest {
 
     @Test
     public void balanceOfCashOrBankAccount() {
-        // 100.000 inicial + 50.000 ingresos - 30.000 gastos
         assertEquals(120000, AccountManager.balance(Account.TYPE_BANK, 100000, 50000, 30000));
         assertEquals(-10000, AccountManager.balance(Account.TYPE_CASH, 0, 0, 10000));
     }
 
     @Test
     public void debtOfCreditCard() {
-        // Deuda 200.000 + 80.000 en compras - 100.000 pagados
         assertEquals(180000, AccountManager.balance(Account.TYPE_CARD, 200000, 100000, 80000));
     }
 

@@ -9,11 +9,6 @@ import com.uniminuto.finanzasclarasfront.model.movimientos.movimiento;
 
 import java.util.List;
 
-/**
- * Conexión con la tabla "movimientos" (MovimientoDBHelper).
- * Los movimientos guardan la cuenta por su nombre, así que aquí se calculan
- * los totales de cada cuenta y se actualiza el nombre si la cuenta se renombra.
- */
 public class MovementsLink {
 
     private static final String TABLE_MOVEMENTS = "movimientos";
@@ -24,12 +19,10 @@ public class MovementsLink {
         this.helper = new MovimientoDBHelper(context.getApplicationContext());
     }
 
-    /** Totales de una cuenta: [0] ingresos, [1] gastos, [2] cantidad de movimientos */
     public long[] totalsByAccount(String accountName) {
         return totals(helper.consultarPorCuenta(accountName));
     }
 
-    /** Cambia el nombre de la cuenta en los movimientos ya registrados */
     public void renameAccount(String oldName, String newName) {
         if (oldName.equals(newName)) return;
         SQLiteDatabase db = helper.getWritableDatabase();

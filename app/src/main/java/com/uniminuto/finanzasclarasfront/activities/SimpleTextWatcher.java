@@ -3,7 +3,6 @@ package com.uniminuto.finanzasclarasfront.activities;
 import android.text.Editable;
 import android.text.TextWatcher;
 
-/** TextWatcher corto: ejecuta una acción cada vez que cambia el texto */
 public class SimpleTextWatcher implements TextWatcher {
 
     private final Runnable onChange;
