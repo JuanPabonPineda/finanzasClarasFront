@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@color/fc_surface">
+
+
+    <!-- Información movimiento -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- indicador de movimiento -->
+        <TextView
+            android:id="@+id/txtIndicadorTipo"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="center"
+            android:text="-"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/fc_on_surface_variant"
+            android:background="@drawable/bg_indicador_gasto" />
+
+
+
+        <!-- Datos de los movimiento -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Nombre de los movimiento -->
+            <TextView
+                android:id="@+id/txtNombreMovimiento"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mercado"
+                android:textColor="@color/fc_on_surface"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Categoría y cuentas -->
+            <TextView
+                android:id="@+id/txtCategoriaCuenta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Alimentación · Efectivo"
+                android:textColor="@color/fc_on_surface_variant"
+                android:textSize="13sp" />
+
+            <!-- Fechas -->
+            <TextView
+                android:id="@+id/txtFechaMovimiento"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="10 dic 2026"
+                android:textColor="@color/fc_on_surface_variant"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+
+        <!-- Valor de los movimientos -->
+        <TextView
+            android:id="@+id/txtValorMovimiento"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="-$85.000"
+            android:textColor="@color/fc_on_surface"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- Separador de cada movimientos -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:background="#E5E7EB" />
+
+
+
+</LinearLayout>
