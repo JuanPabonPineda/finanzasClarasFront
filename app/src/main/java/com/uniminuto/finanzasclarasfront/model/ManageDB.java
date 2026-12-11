@@ -8,15 +8,29 @@ import android.util.Log;
 public class ManageDB extends SQLiteOpenHelper {
 
     private static final String DATA_BASE = "dbfinanzasclaras";
-    private static final int VERSION = 1;
-    public static final String TABLE_USERS = "users";
+    /*
+     * Versiones de la base de datos:
+     * 1 - users
+     * 2 - accounts (HU-03 Gestionar cuentas)
+     */
+    private static final int VERSION = 2;
 
-    private static final String CREATE_TABLE = "CREATE TABLE " + TABLE_USERS + " (" +
+    public static final String TABLE_USERS = "users";
+    public static final String TABLE_ACCOUNTS = "accounts";
+
+    private static final String CREATE_TABLE_USERS = "CREATE TABLE " + TABLE_USERS + " (" +
             "id_usu INTEGER PRIMARY KEY AUTOINCREMENT, " +
             "usu_name VARCHAR(35) NOT NULL UNIQUE, " +
             "pin_hash VARCHAR(64) NOT NULL)";
 
-    private static final String DELETE_TABLE = "DROP TABLE IF EXISTS " + TABLE_USERS;
+    /** HU-03: cuentas del usuario (efectivo, banco o tarjeta de crédito) */
+    private static final String CREATE_TABLE_ACCOUNTS = "CREATE TABLE " + TABLE_ACCOUNTS + " (" +
+            "id_acc INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "acc_name VARCHAR(30) NOT NULL UNIQUE COLLATE NOCASE, " +
+            "acc_type VARCHAR(10) NOT NULL CHECK (acc_type IN ('EFECTIVO', 'BANCO', 'TARJETA')), " +
+            "initial_balance INTEGER NOT NULL DEFAULT 0 CHECK (initial_balance >= 0), " +
+            "active INTEGER NOT NULL DEFAULT 1, " +
+            "created_at INTEGER NOT NULL)";
 
     public ManageDB(Context context) {
         super(context, DATA_BASE, null, VERSION);
@@ -24,13 +38,17 @@ public class ManageDB extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL(CREATE_TABLE);
-        Log.i("DATABASE", "Se creó la tabla: " + TABLE_USERS);
+        db.execSQL(CREATE_TABLE_USERS);
+        db.execSQL(CREATE_TABLE_ACCOUNTS);
+        Log.i("DATABASE", "Se crearon las tablas: " + TABLE_USERS + ", " + TABLE_ACCOUNTS);
     }
 
+    /** Migración por pasos: no se borran los datos que ya existen */
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL(DELETE_TABLE);
-        onCreate(db);
+        if (oldVersion < 2) {
+            db.execSQL(CREATE_TABLE_ACCOUNTS);
+            Log.i("DATABASE", "Migración v2: se creó la tabla " + TABLE_ACCOUNTS);
+        }
     }
 }

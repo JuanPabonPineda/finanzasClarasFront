@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de HU-03 Gestionar cuentas -->
+<resources>
+    <string name="common_back">Volver</string>
+    <string name="common_save">Guardar</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_delete">Eliminar</string>
+    <string name="common_edit">Editar</string>
+
+    <string name="accounts_title">Mis cuentas</string>
+    <string name="accounts_available">Disponible en cuentas</string>
+    <string name="accounts_card_debt">Deuda en tarjetas</string>
+    <string name="accounts_new">Nueva cuenta</string>
+    <string name="accounts_edit">Editar cuenta</string>
+    <string name="accounts_empty">Aún no tiene cuentas. Cree la primera con el botón de abajo.</string>
+    <string name="accounts_options">Opciones de %1$s</string>
+    <string name="accounts_name_label">Nombre de la cuenta</string>
+    <string name="accounts_name_hint">Ej.: Nequi, Bancolombia, Billetera</string>
+    <string name="accounts_type_label">Tipo de cuenta</string>
+    <string name="accounts_initial_label">Saldo inicial</string>
+    <string name="accounts_initial_card_label">Deuda actual de la tarjeta</string>
+    <string name="accounts_initial_helper">Opcional. Si lo deja vacío, empieza en $ 0.</string>
+    <string name="accounts_type_cash">Efectivo</string>
+    <string name="accounts_type_bank">Cuenta bancaria</string>
+    <string name="accounts_type_card">Tarjeta de crédito</string>
+    <string name="accounts_balance">Saldo</string>
+    <string name="accounts_debt">Deuda</string>
+    <string name="accounts_inactive">Desactivada</string>
+    <string name="accounts_deactivate">Desactivar</string>
+    <string name="accounts_activate">Activar</string>
+    <string name="accounts_created">Cuenta creada</string>
+    <string name="accounts_updated">Cuenta actualizada</string>
+    <string name="accounts_deactivated">Cuenta desactivada</string>
+    <string name="accounts_activated">Cuenta activada</string>
+    <string name="accounts_deleted">Cuenta eliminada</string>
+    <string name="accounts_delete_title">¿Eliminar cuenta?</string>
+    <string name="accounts_delete_message">Se eliminará \"%1$s\". Esta acción no se puede deshacer.</string>
+</resources>
