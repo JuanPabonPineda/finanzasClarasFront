@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de la lista de categorías (HU-04) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/fc_space_lg"
+    android:paddingEnd="@dimen/fc_space_md">
+
+    <TextView
+        android:id="@+id/categoryName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/fc_on_surface"
+        android:textSize="16sp" />
+
+    <ImageView
+        android:id="@+id/categoryMore"
+        android:layout_width="@dimen/fc_touch_min"
+        android:layout_height="@dimen/fc_touch_min"
+        android:focusable="false"
+        android:padding="@dimen/fc_space_md"
+        android:src="@drawable/ic_more"
+        app:tint="@color/fc_on_surface_variant" />
+</LinearLayout>

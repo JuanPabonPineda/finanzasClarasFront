@@ -15,4 +15,12 @@
         <item name="errorIconTint">@color/fc_error</item>
     </style>
 
+    <!-- Botones de selector (por ejemplo Gastos / Ingresos) -->
+    <style name="Widget.FC.Button.Toggle" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/fc_touch_min</item>
+        <item name="strokeColor">@color/fc_outline</item>
+        <item name="android:textColor">@color/fc_toggle_text</item>
+        <item name="backgroundTint">@color/fc_toggle_background</item>
+    </style>
+
 </resources>
