@@ -262,4 +262,29 @@ public class MovimientoDBHelper extends SQLiteOpenHelper {
         return listaMovimientos;
     }
 
+    public long consultarTotalPorTipo(
+            String tipo,
+            String fechaInicial,
+            String fechaFinal) {
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT COALESCE(SUM(monto), 0) FROM movimientos " +
+                        "WHERE tipo = ? AND fecha >= ? AND fecha <= ?",
+                new String[]{tipo, fechaInicial, fechaFinal}
+        );
+
+        long total = 0;
+
+        if (cursor.moveToFirst()) {
+            total = cursor.getLong(0);
+        }
+
+        cursor.close();
+
+        return total;
+    }
+
+
 }

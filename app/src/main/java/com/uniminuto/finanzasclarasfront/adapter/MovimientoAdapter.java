@@ -69,6 +69,9 @@ public class MovimientoAdapter extends RecyclerView.Adapter<MovimientoAdapter.Mo
             holder.txtIndicadorTipo.setTextColor(
                     holder.itemView.getContext().getColor(R.color.fc_income)
             );
+            holder.txtIndicadorTipo.setBackgroundResource(
+                    R.drawable.bg_indicador_ingreso
+            );
 
         } else {
 
@@ -76,9 +79,22 @@ public class MovimientoAdapter extends RecyclerView.Adapter<MovimientoAdapter.Mo
             holder.txtIndicadorTipo.setTextColor(
                     holder.itemView.getContext().getColor(R.color.fc_expense)
             );
+            holder.txtIndicadorTipo.setBackgroundResource(
+                    R.drawable.bg_indicador_gasto
+            );
         }
 
     }
+
+    public void actualizarLista(ArrayList<movimiento> nuevosMovimientos) {
+
+        // Reemplazar la lista anterior por la nueva
+        this.listaMovimientos = nuevosMovimientos;
+
+        // Notifica al RecyclerView los cambios
+        notifyDataSetChanged();
+    }
+
 
     @Override
     public int getItemCount() {

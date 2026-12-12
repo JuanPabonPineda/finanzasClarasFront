@@ -74,6 +74,7 @@
 
                 <!-- Importacion de ingresos -->
                 <TextView
+                    android:id="@+id/tvTotalIngresos"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
@@ -113,6 +114,7 @@
 
                 <!-- Importacion de gastos -->
                 <TextView
+                    android:id="@+id/tvTotalGastos"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
@@ -164,7 +166,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
-                android:entries="@array/categorias_filtro" />
+                android:entries="@array/categorias_filtro"
+                android:popupBackground="@color/fc_surface"
+                android:backgroundTint="@color/fc_primary" />
 
         </LinearLayout>
 
@@ -188,7 +192,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
-                android:entries="@array/cuentas_filtro" />
+                android:entries="@array/cuentas_filtro"
+                android:popupBackground="@color/fc_surface"
+                android:backgroundTint="@color/fc_primary" />
 
         </LinearLayout>
 
@@ -207,12 +213,15 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
+
             <Spinner
                 android:id="@+id/spinnerFecha"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
-                android:entries="@array/fechas_filtro" />
+                android:entries="@array/fechas_filtro"
+                android:popupBackground="@color/fc_surface"
+                android:backgroundTint="@color/fc_primary" />
 
         </LinearLayout>
         <!-- Movimientos recientes -->
@@ -228,9 +237,25 @@
             android:id="@+id/recyclerMovimientos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="12dp"
+            android:paddingBottom="88dp"
+            android:clipToPadding="false" />
 
     </LinearLayout>
+
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAgregarMovimiento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:src="@android:drawable/ic_input_add"
+        android:contentDescription="@string/agregar_movimiento"
+        app:backgroundTint="@color/fc_primary"
+        app:tint="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
