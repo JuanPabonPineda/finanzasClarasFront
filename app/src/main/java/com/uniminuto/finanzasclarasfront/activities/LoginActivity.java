@@ -15,7 +15,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
-import com.uniminuto.finanzasclarasfront.MainActivity;
 import com.uniminuto.finanzasclarasfront.R;
 import com.uniminuto.finanzasclarasfront.classes.LoginAttemptLimiter;
 import com.uniminuto.finanzasclarasfront.classes.UserManager;

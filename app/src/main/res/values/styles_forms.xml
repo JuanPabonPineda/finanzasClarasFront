@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+
+    <style name="Widget.FC.TextField.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu">
+        <item name="hintEnabled">false</item>
+        <item name="boxBackgroundColor">@color/fc_surface</item>
+        <item name="boxStrokeColor">@color/fc_text_field_stroke</item>
+        <item name="boxStrokeErrorColor">@color/fc_error</item>
+        <item name="boxStrokeWidth">@dimen/fc_stroke</item>
+        <item name="boxStrokeWidthFocused">@dimen/fc_stroke_focus</item>
+        <item name="helperTextTextColor">@color/fc_on_surface_variant</item>
+        <item name="errorTextColor">@color/fc_error</item>
+        <item name="errorIconTint">@color/fc_error</item>
+    </style>
+
+    <style name="Widget.FC.Button.Toggle" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/fc_touch_min</item>
+        <item name="strokeColor">@color/fc_outline</item>
+        <item name="android:textColor">@color/fc_toggle_text</item>
+        <item name="backgroundTint">@color/fc_toggle_background</item>
+    </style>
+
+</resources>

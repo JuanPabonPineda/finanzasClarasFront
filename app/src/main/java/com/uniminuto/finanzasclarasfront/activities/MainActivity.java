@@ -1,5 +1,6 @@
 package com.uniminuto.finanzasclarasfront.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -38,24 +39,10 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        findViewById(R.id.tvSeeAccounts).setOnClickListener(v ->
+                startActivity(new Intent(this, AccountsActivity.class)));
 
-        bottomNav.setOnItemSelectedListener(item -> {
-
-            if (item.getItemId() == R.id.nav_moves) {
-
-                Intent intent = new Intent(
-                        MainActivity.this,
-                        MovimientosActivity.class
-                );
-
-                // Abrir la pantalla de movimientos
-                startActivity(intent);
-
-                return true;
-            }
-
-            return true;
-        });
+        findViewById(R.id.categoryList).setOnClickListener(v ->
+                startActivity(new Intent(this, CategoriesActivity.class)));
     }
 }
