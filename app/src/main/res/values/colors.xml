@@ -12,4 +12,9 @@
     <color name="fc_on_surface_variant">#4B5563</color>
     <color name="fc_outline">#6B7280</color>
     <color name="fc_error">#B91C1C</color>
+
+    <!-- Colores para los movimientos -->
+    <color name="fc_income">#15803D</color>
+    <color name="fc_expense">#111827</color>
+
 </resources>

@@ -1,5 +1,38 @@
 <resources>
+    <!--movimientos-->
     <string name="app_name">Finanzas Claras</string>
+    <string name="mis_movimientos">Mis movimientos</string>
+    <string name="movimientos_ingresos">Ingresos</string>
+    <string name="movimientos_gastos">Gastos</string>
+    <string name="movimientos_filtros">Filtrar movimientos</string>
+    <string name="movimientos_valor_inicial">$0</string>
+    <string name="movimientos_periodo_actual">Este mes</string>
+    <string name="movimientos_categoria">Categoría</string>
+    <string-array name="categorias_filtro">
+        <item>Todas las categorías</item>
+        <item>Alimentación</item>
+        <item>Transporte</item>
+        <item>Salud</item>
+        <item>Educación</item>
+        <item>Otros</item>
+    </string-array>
+    <string name="movimientos_cuenta">Cuenta</string>
+    <string-array name="cuentas_filtro">
+        <item>Todas las cuentas</item>
+        <item>Efectivo</item>
+        <item>Cuenta bancaria</item>
+        <item>Otros</item>
+    </string-array>
+    <string name="movimientos_fecha">Periodo</string>
+    <string-array name="fechas_filtro">
+        <item>Todos los periodos</item>
+        <item>Este mes</item>
+        <item>Mes anterior</item>
+        <item>Últimos 3 meses</item>
+    </string-array>
+    <string name="movimientos_recientes">Movimientos recientes</string>
+
+
 
     <!-- Registrar Usuario -->
     <string name="register_title">Cree su usuario</string>
