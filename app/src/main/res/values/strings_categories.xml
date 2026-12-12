@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="type_expense">Gasto</string>
+    <string name="type_income">Ingreso</string>
+    <string name="type_expenses">Gastos</string>
+    <string name="type_incomes">Ingresos</string>
+
+    <string name="categories_title">Categorías</string>
+    <string name="categories_subtitle">Cree, edite y elimine categorías para clasificar sus movimientos a su manera.</string>
+    <string name="categories_new">Nueva categoría</string>
+    <string name="categories_edit">Editar categoría</string>
+    <string name="categories_options">Opciones de %1$s</string>
+    <string name="categories_empty">Aún no tiene categorías de este tipo.</string>
+    <string name="categories_name_label">Nombre de la categoría</string>
+    <string name="categories_name_hint">Ej.: Mercado</string>
+    <string name="categories_name_helper">Entre 2 y 30 caracteres.</string>
+    <string name="categories_type_label">Tipo</string>
+    <string name="categories_created">Categoría creada</string>
+    <string name="categories_updated">Categoría actualizada</string>
+    <string name="categories_deleted">Categoría eliminada</string>
+    <string name="categories_delete_title">¿Eliminar categoría?</string>
+    <string name="categories_delete_message">Se eliminará \"%1$s\". Esta acción no se puede deshacer.</string>
+</resources>

@@ -31,6 +31,22 @@ public class MovementsLink {
         db.update(TABLE_MOVEMENTS, values, "cuenta = ?", new String[]{oldName});
     }
 
+    public int countByCategory(String categoryName, String type) {
+        int count = 0;
+        for (movimiento m : helper.consultarPorCategoria(categoryName)) {
+            if (type.equals(m.getTipo())) count++;
+        }
+        return count;
+    }
+
+    public void renameCategory(String oldName, String newName, String type) {
+        if (oldName.equals(newName)) return;
+        SQLiteDatabase db = helper.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("categoria", newName);
+        db.update(TABLE_MOVEMENTS, values, "categoria = ? AND tipo = ?", new String[]{oldName, type});
+    }
+
     static long[] totals(List<movimiento> movements) {
         long income = 0, expenses = 0;
         for (movimiento m : movements) {

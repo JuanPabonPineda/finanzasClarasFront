@@ -8,6 +8,11 @@ import android.util.Log;
 public class ManageDB extends SQLiteOpenHelper {
 
     private static final String DATA_BASE = "dbfinanzasclaras";
+    /*
+     * Versiones de la base de datos:
+     * 1 - users
+     * 2 - accounts (HU-03 Gestionar cuentas)
+     */
     private static final int VERSION = 2;
 
     public static final String TABLE_USERS = "users";
@@ -18,6 +23,7 @@ public class ManageDB extends SQLiteOpenHelper {
             "usu_name VARCHAR(35) NOT NULL UNIQUE, " +
             "pin_hash VARCHAR(64) NOT NULL)";
 
+    /** HU-03: cuentas del usuario (efectivo, banco o tarjeta de crédito) */
     private static final String CREATE_TABLE_ACCOUNTS = "CREATE TABLE " + TABLE_ACCOUNTS + " (" +
             "id_acc INTEGER PRIMARY KEY AUTOINCREMENT, " +
             "acc_name VARCHAR(30) NOT NULL UNIQUE COLLATE NOCASE, " +
@@ -37,6 +43,7 @@ public class ManageDB extends SQLiteOpenHelper {
         Log.i("DATABASE", "Se crearon las tablas: " + TABLE_USERS + ", " + TABLE_ACCOUNTS);
     }
 
+    /** Migración por pasos: no se borran los datos que ya existen */
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 2) {

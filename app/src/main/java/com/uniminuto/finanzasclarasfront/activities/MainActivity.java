@@ -26,5 +26,8 @@ public class MainActivity extends AppCompatActivity {
 
         findViewById(R.id.tvSeeAccounts).setOnClickListener(v ->
                 startActivity(new Intent(this, AccountsActivity.class)));
+
+        findViewById(R.id.categoryList).setOnClickListener(v ->
+                startActivity(new Intent(this, CategoriesActivity.class)));
     }
 }
