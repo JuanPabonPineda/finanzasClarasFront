@@ -12,7 +12,6 @@ import com.uniminuto.finanzasclarasfront.R;
 
 import android.content.Intent;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.uniminuto.finanzasclarasfront.activities.MovimientosActivity;
 
 public class MainActivity extends AppCompatActivity {
 

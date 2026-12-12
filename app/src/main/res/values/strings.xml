@@ -8,6 +8,31 @@
     <string name="movimientos_valor_inicial">$0</string>
     <string name="movimientos_periodo_actual">Este mes</string>
     <string name="movimientos_categoria">Categoría</string>
+    <string name="agregar_movimiento">Agregar movimiento</string>
+    <string name="movimientos_recientes">Movimientos recientes</string>
+    <string name="titulo_registrar_movimiento">Registrar movimiento</string>
+    <string name="tipo_movimiento">Tipo de movimiento</string>
+    <string name="monto_movimiento">Monto</string>
+    <string name="ingresar_monto">Ingresa el monto</string>
+    <string name="cuenta_movimiento">Cuenta</string>
+    <string name="categoria_movimiento">Categoría</string>
+    <string name="fecha_movimiento">Fecha</string>
+    <string name="seleccionar_fecha">Seleccionar fecha</string>
+    <string name="descripcion_movimiento">Descripción</string>
+    <string name="ingresar_descripcion">Escribe una descripción (opcional)</string>
+    <string name="error_cuenta">Selecciona una cuenta.</string>
+    <string name="error_categoria">Selecciona una categoría.</string>
+    <string name="error_fecha">Selecciona una fecha.</string>
+    <string name="guardar_movimiento">Guardar movimiento</string>
+    <string name="error_tipo_movimiento">Selecciona un tipo de movimiento.</string>
+    <string name="error_monto_vacio">Ingresa el monto del movimiento.</string>
+    <string name="error_monto_invalido">Ingresa un monto válido, usando números enteros.</string>
+    <string name="error_cuenta_movimiento">Selecciona una cuenta.</string>
+    <string name="error_categoria_movimiento">Selecciona una categoría.</string>
+    <string name="error_fecha_movimiento">Selecciona la fecha del movimiento.</string>
+    <string name="movimiento_guardado">Movimiento guardado correctamente.</string>
+    <string name="error_guardar_movimiento">No fue posible guardar el movimiento.</string>
+
     <string-array name="categorias_filtro">
         <item>Todas las categorías</item>
         <item>Alimentación</item>
@@ -30,7 +55,7 @@
         <item>Mes anterior</item>
         <item>Últimos 3 meses</item>
     </string-array>
-    <string name="movimientos_recientes">Movimientos recientes</string>
+
 
 
 
@@ -75,5 +100,27 @@
     <string name="nav_payments">Pagos</string>
     <string name="nav_profile">Perfil</string>
     <string name="dashboard_by_category">Gastos por categoría</string>
+
+    <string-array name="tipos_movimiento">
+        <item>Seleccionar tipo</item>
+        <item>Ingreso</item>
+        <item>Gasto</item>
+    </string-array>
+
+    <string-array name="cuentas_movimiento">
+        <item>Seleccionar cuenta</item>
+        <item>Efectivo</item>
+        <item>Cuenta bancaria</item>
+        <item>Billetera digital</item>
+    </string-array>
+
+    <string-array name="categorias_movimiento">
+        <item>Seleccionar categoría</item>
+        <item>Alimentación</item>
+        <item>Transporte</item>
+        <item>Salud</item>
+        <item>Educación</item>
+        <item>Otros</item>
+    </string-array>
 
 </resources>
